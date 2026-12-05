@@ -19,13 +19,14 @@ export function ProductsContainer() {
     (state) => state.favorites.productIds,
   );
 
-  const { state, retry } = useProducts();
-
+  
   const [filters, setFilters] = useState<ProductFilter>({
     search: '',
     category: '',
   });
-
+  
+  const { state, retry } = useProducts();
+  
   return (
     <section aria-labelledby="products-title">
       <h2 id="products-title">Productos</h2>
