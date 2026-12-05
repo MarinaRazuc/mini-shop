@@ -207,3 +207,112 @@ describe('ProductsContainer', () => {
     ).not.toBeInTheDocument();
   });
 });
+
+it('shows only favorite products when the filter is enabled', async () => {
+  const { user } = renderWithProviders(
+    <ProductsContainer />,
+  );
+
+  const favorite = await screen.findByRole('button', {
+    name: 'Favorito: Teclado mecánico',
+  });
+
+  await user.click(favorite);
+
+  await user.click(
+    screen.getByRole('checkbox', {
+      name: 'Solo favoritos',
+    }),
+  );
+
+  expect(screen.getAllByRole('article')).toHaveLength(1);
+
+  expect(
+    screen.getByRole('heading', {
+      name: 'Teclado mecánico',
+    }),
+  ).toBeInTheDocument();
+
+  expect(
+    screen.queryByRole('heading', {
+      name: 'Mochila urbana',
+    }),
+  ).not.toBeInTheDocument();
+});
+
+it('shows an empty state when filtering without favorites', async () => {
+  const { user } = renderWithProviders(
+    <ProductsContainer />,
+  );
+
+  const checkbox = await screen.findByRole('checkbox', {
+    name: 'Solo favoritos',
+  });
+
+  await user.click(checkbox);
+
+  expect(
+    screen.getByText('No se encontraron productos.'),
+  ).toBeInTheDocument();
+
+  expect(
+    screen.queryByRole('article'),
+  ).not.toBeInTheDocument();
+});
+
+it('removes a product from the filtered list when unfavorited', async () => {
+  const { user } = renderWithProviders(
+    <ProductsContainer />,
+  );
+
+  const favorite = await screen.findByRole('button', {
+    name: 'Favorito: Teclado mecánico',
+  });
+
+  await user.click(favorite);
+
+  await user.click(
+    screen.getByRole('checkbox', {
+      name: 'Solo favoritos',
+    }),
+  );
+
+  await user.click(
+    screen.getByRole('button', {
+      name: 'Favorito: Teclado mecánico',
+    }),
+  );
+
+  expect(
+    screen.queryByRole('article'),
+  ).not.toBeInTheDocument();
+
+  expect(
+    screen.getByText('No se encontraron productos.'),
+  ).toBeInTheDocument();
+});
+
+it('restores the catalog when the favorites filter is disabled', async () => {
+  const { user } = renderWithProviders(
+    <ProductsContainer />,
+  );
+
+  const checkbox = await screen.findByRole('checkbox', {
+    name: 'Solo favoritos',
+  });
+
+  await user.click(checkbox);
+
+  expect(checkbox).toBeChecked();
+
+  expect(
+    screen.queryByRole('article'),
+  ).not.toBeInTheDocument();
+
+  await user.click(checkbox);
+
+  expect(checkbox).not.toBeChecked();
+
+  expect(screen.getAllByRole('article'))
+    .toHaveLength(products.length);
+});

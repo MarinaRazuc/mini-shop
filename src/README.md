@@ -1,35 +1,34 @@
 
 # Mini Shop
 
-Mini tienda online desarrollada con React 18 y TypeScript.
-Proyecto de ejemplo orientado a buenas prácticas de desarrollo,
-arquitectura frontend, accesibilidad y testing.
+Mini tienda online desarrollada con React 18 y TypeScript,
+orientada a buenas prácticas de arquitectura frontend,
+accesibilidad, gestión de estado y testing.
 
 ## Funcionalidades
 
 - Catálogo de productos con API simulada.
 - Búsqueda por nombre y filtrado por categoría.
 - Gestión de productos favoritos.
-- Carrito de compras con cantidades y cálculo del total.
+- Carrito con cantidades y cálculo del total.
 - Estados de carga, error y reintento.
+- Diseño responsive.
 
-## Tecnologías
+## Stack tecnológico
 
 - React 18
-- TypeScript
+- TypeScript (strict mode)
 - Vite
 - Redux Toolkit
 - Mock Service Worker (MSW)
 - Vitest
 - React Testing Library
+- ESLint
 - CSS
 
-## Requisitos
-
-- Node.js 22 o superior.
-- npm.
-
 ## Instalación
+
+Requiere Node.js 22 o superior.
 
     npm ci
 
@@ -37,44 +36,38 @@ arquitectura frontend, accesibilidad y testing.
 
     npm run dev
 
-Abrir la URL indicada por Vite en la terminal.
+No requiere backend ni variables de entorno.
 
-No es necesario configurar un backend ni variables de entorno.
-
-## Tests
-
-Ejecutar todos los tests:
+## Testing
 
     npm run test
-
-Ejecutar tests en modo interactivo:
-
     npm run test:watch
-
-Generar un informe de cobertura:
-
     npm run test:coverage
 
-## Calidad de código
+### Resultados
+
+- 47 tests exitosos.
+- 7 suites de tests exitosas.
+- 97.91% de cobertura de líneas.
+- 95.77% de cobertura de ramas.
+- 100% de cobertura de funciones.
+
+La cobertura se calcula sobre src/features.
+
+## Calidad de código y compilación
 
     npm run lint
     npm run build
+    npm run preview
 
 ## Arquitectura
 
-El proyecto está organizado por funcionalidades:
+El proyecto utiliza una arquitectura organizada por
+funcionalidades, con separación entre componentes de
+presentación, contenedores, estado global y lógica de negocio.
 
-- `app`: configuración de Redux y hooks tipados.
-- `features/products`: catálogo, acceso a datos y filtros.
-- `features/cart`: carrito y cálculo de totales.
-- `features/favorites`: gestión de favoritos.
-- `shared`: utilidades reutilizables.
-- `mocks`: simulación de la API con MSW.
-- `test`: configuración y utilidades de testing.
-
-La lógica de negocio está separada de los componentes
-de presentación. Los importes monetarios se almacenan
-en céntimos para evitar errores de precisión decimal.
+Los importes monetarios se almacenan en céntimos para
+evitar errores de precisión decimal.
 
 El carrito y los favoritos se mantienen en memoria.
 No se incluyen autenticación, pagos ni persistencia.

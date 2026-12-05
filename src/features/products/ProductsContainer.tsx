@@ -1,6 +1,6 @@
-
 import { useState } from 'react';
 import { useAppDispatch, useAppSelector } from '../../app/hooks';
+import { addItem } from '../cart/cartSlice';
 import { toggleFavorite } from '../favorites/favoritesSlice';
 import { ProductFilters } from './components/ProductFilters';
 import { ProductList } from './components/ProductList';
@@ -10,7 +10,6 @@ import {
   getProductCategories,
 } from './utils/filterProducts';
 import type { ProductFilter } from './products.types';
-import { addItem } from '../cart/cartSlice';
 
 export function ProductsContainer() {
   const dispatch = useAppDispatch();
@@ -24,6 +23,7 @@ export function ProductsContainer() {
   const [filters, setFilters] = useState<ProductFilter>({
     search: '',
     category: '',
+    onlyFavorites: false,
   });
 
   return (
@@ -53,7 +53,11 @@ export function ProductsContainer() {
           />
 
           <ProductList
-            products={filterProducts(state.products, filters)}
+            products={filterProducts(
+              state.products,
+              filters,
+              favoriteIds,
+            )}
             favoriteIds={favoriteIds}
             onToggleFavorite={(productId) =>
               dispatch(toggleFavorite(productId))

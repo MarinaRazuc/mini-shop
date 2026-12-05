@@ -1,4 +1,3 @@
-
 import type { ProductFilter } from '../products.types';
 
 interface ProductFiltersProps {
@@ -57,6 +56,20 @@ export function ProductFilters({
           ))}
         </select>
       </div>
+
+      <label className="favorite-filter">
+        <input
+          type="checkbox"
+          checked={filters.onlyFavorites}
+          onChange={(event) =>
+            onChange({
+              ...filters,
+              onlyFavorites: event.target.checked,
+            })
+          }
+        />
+        Solo favoritos
+      </label>
     </div>
   );
 }
