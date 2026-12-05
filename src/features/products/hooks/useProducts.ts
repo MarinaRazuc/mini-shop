@@ -1,4 +1,3 @@
-
 import { useEffect, useState } from 'react';
 import { fetchProducts } from '../services/productsApi';
 import type { Product } from '../products.types';
@@ -8,7 +7,7 @@ type ProductsState =
   | { status: 'success'; products: Product[] }
   | { status: 'error'; message: string };
 
-export function useProducts() {
+export function useProducts(category = '') {
   const [state, setState] = useState<ProductsState>({
     status: 'loading',
   });
@@ -42,6 +41,16 @@ export function useProducts() {
 
     return () => controller.abort();
   }, [attempt]);
+
+  useEffect(() => {
+    if (!category) {
+      return;
+    }
+
+    fetchProducts(undefined, category).then((products) => {
+      setState({ status: 'success', products });
+    });
+  }, [category]);
 
   function retry(): void {
     setState({ status: 'loading' });
