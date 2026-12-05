@@ -9,4 +9,5 @@ export interface Product {
 export interface ProductFilter {
   search: string;
   category: string;
+  onlyFavorites: boolean;
 }

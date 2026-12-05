@@ -282,3 +282,22 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+.favorite-filter {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-basis: 100%;
+  width: fit-content;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.favorite-filter input {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  accent-color: #1e293b;
+  cursor: pointer;
+}
